@@ -193,6 +193,19 @@ python -m src.teste_conversa inteira
 Se a API falhar no meio, rode de novo para continuar. Para recomeçar, acrescente `--refazer`. Os resultados ficam em
 `data/analisador/avaliacao_conversa.json` e aparecem na página **Do dado ao insight**.
 
+Resultado da rodada com duas perguntas sobre a notícia da SCP (modelo `nvidia/nemotron-3.5-super-vl:free`):
+
+| Memória | Acertos | Tokens de entrada (1ª → 10ª) | Aumento | Tempo mediano |
+|---|---|---|---|---|
+| **notas** (padrão) | 10 de 10 | 3.714 → 3.894 | +180 | 2,8 s |
+| **janela** | 9 de 10 | 3.700 → 3.856 | +156 | 5,0 s |
+| **inteira** | 10 de 10 | 3.700 → 4.530 | +830 | 3,5 s |
+
+A janela errou a 10ª pergunta, que volta ao primeiro estado: respondeu Amazonas em vez de Acre. A memória inteira acertou
+tudo, mas lê cada vez mais. A de notas acertou tudo com o menor crescimento. As diferenças de tempo vêm em grande parte
+da fila do serviço gratuito e não são conclusivas. Em uma rodada anterior, antes de a notícia entrar no assistente, os
+acertos foram os mesmos: notas 10 de 10, janela 9 de 10 e inteira 10 de 10.
+
 ### Classificador
 
 ```powershell
@@ -252,7 +265,7 @@ painel_tp5/
 - A conversa é enviada a um serviço externo (OpenRouter): **não escreva dados pessoais**.
 - Quem tem o endereço (ID) de uma conversa pode lê-la.
 - Os modelos podem errar. Confira os números no painel; as decisões são de pessoas.
-- Os testes são pequenos: poucas perguntas, uma rodada e conferência automática simples.
+- Os testes são pequenos: dez perguntas por memória, duas rodadas e conferência automática simples.
 - O classificador erra principalmente em violência e em outros assuntos, e **não serve para triagem de casos**.
 - Publicado apenas como painel (por exemplo, no Streamlit Community Cloud), as funções que dependem da API não
   funcionam.

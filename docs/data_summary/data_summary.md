@@ -182,7 +182,10 @@ Esta é a primeira fonte que chega ao projeto em vez de ser coletada por ele, pe
 | Antes da notícia da SCP | janela | 9/10 | 3.108 e 3.243 | 3,75 s |
 | Antes da notícia da SCP | inteira | 10/10 | 3.108 e 3.688 | 2,85 s |
 | Com perguntas da SCP | notas | 10/10 | 3.714 e 3.894 | 2,8 s |
-| Com perguntas da SCP | janela e inteira | não concluídas | - | - |
+| Com perguntas da SCP | janela | 9/10 | 3.700 e 3.856 | 5,0 s |
+| Com perguntas da SCP | inteira | 10/10 | 3.700 e 4.530 | 3,5 s |
+
+Nas duas rodadas, a memória de janela respondeu a 10ª pergunta, que volta ao primeiro estado, com outro estado (o Amazonas, em vez do Acre). Com a memória inteira, os tokens lidos cresceram 830 em dez perguntas, contra 180 nas notas e 156 na janela. As diferenças de tempo entre as memórias não são conclusivas, porque o serviço gratuito varia de uma resposta para outra.
 
 ## Classificador de textos (POST /processar_texto)
 

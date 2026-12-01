@@ -146,6 +146,9 @@ O problema é saber onde estão os casos e quais estados priorizar. Os dados res
 * São Paulo tem o maior número de casos de 10 a 19 anos: 41.561 (13,7% do Brasil).
 * Na faixa de 10 a 14 anos, o Pará lidera em quantidade (1.440), Roraima em proporção (7,5%) e o Amazonas é o único entre os cinco primeiros nos dois critérios.
 * O Nordeste tem mais casos (101.117; 33,3%) e o Norte a maior proporção de 10 a 14 anos (6,1%).
+* De 2023 para 2024, os totais citados pela UNFPA caíram de forma aproximada: 13,9% na faixa de 10 a 14 anos e 9,7% na de 15 a 19. As fontes são diferentes (IBGE e SINASC), então a comparação indica uma direção, não um valor exato.
+* No teste das memórias, com perguntas sobre a notícia da SCP, a memória de notas acertou 10 de 10, a de janela 9 de 10 e a inteira 10 de 10. Os resultados estão em `data/analisador/avaliacao_conversa.json` e na página "Do dado ao insight".
+* A memória de janela esqueceu o primeiro estado perguntado: respondeu Amazonas no lugar do Acre, nas duas rodadas de teste. Por isso a memória de notas é a padrão.
 
 
 ## Auxílio de IA
